@@ -74,7 +74,7 @@ export const baseManifest: Manifest & {
   };
 } = {
   id: "community.onair",
-  version: "1.0.5",
+  version: "1.0.6",
   logo: appConfig.logo,
   // background: appConfig.background,
   contactEmail: "cyrilleodev@gmail.com",
