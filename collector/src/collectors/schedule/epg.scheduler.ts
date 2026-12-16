@@ -48,6 +48,18 @@ class EpgScheduler extends BaseCollector<Channel> {
       id: "italy.xml",
       name: "Italy",
     },
+    {
+      id: "qatar.xml",
+      name: "Qatar",
+    },
+    {
+      name: "Argentina",
+      id: "argentina.xml",
+    },
+    {
+      name: "Mexico",
+      id: "mexico.xml",
+    },
   ];
   schedule = "30 01 * * *";
   name = "EPG Scheduler";
