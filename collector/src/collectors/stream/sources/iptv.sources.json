@@ -367,12 +367,6 @@
         ]
     },
     {
-        "baseUrl": "https://raw.githubusercontent.com/CookCapitalInvest/iptv-playlist/refs/heads/main/",
-        "sources": [
-            "english-tv.m3u"
-        ]
-    },
-    {
         "baseUrl": "https://raw.githubusercontent.com/zyq1120/iptv-playlist/refs/heads/main/",
         "sources": [
             "iptv.m3u",
