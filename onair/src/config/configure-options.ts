@@ -46,6 +46,18 @@ export const COUNTRIES: readonly ConfigureOption[] = [
     label: "Germany",
     value: "Germany",
   },
+  {
+    label: "Mexico",
+    value: "Mexico",
+  },
+  {
+    label: "Argentina",
+    value: "Argentina",
+  },
+  {
+    label: "Qatar",
+    value: "Qatar",
+  },
 ];
 
 /** Categories exposed as Stremio catalogs (ADULT is intentionally omitted). */
