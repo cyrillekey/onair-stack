@@ -482,5 +482,14 @@
             "football.m3u",
             "cricket.m3u"
         ]
+    },
+    {
+        "baseUrl": "https://raw.githubusercontent.com/otaviozanon/LiveWatch/refs/heads/main/playlists/m3u8/",
+        "sources": [
+            "LiveWatch-PlaylistAll.m3u8",
+            "LiveWatch-PlaylistBR.m3u8",
+            "LiveWatch-PlaylistIPTVORG.m3u8",
+            "LiveWatch-PlaylistManoTV.m3u8"
+        ]
     }
 ]
