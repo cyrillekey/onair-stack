@@ -9,7 +9,6 @@ import IPTVCollector from "./iptv.collector.js";
 
 import type { DefaultModelRow } from "@prisma/orm-postgres/orm-client";
 import type { Contract } from "@/prisma/contract.js";
-import FamelackCollecter from "./famelack.collector.js";
 import sources from "./sources/iptv.sources.json" with { type: "json" };
 
 class StreamsCollector extends BaseCollector {
@@ -88,48 +87,6 @@ class StreamsCollector extends BaseCollector {
             }
           }
           logger.info(`Finished ingestion for ${task.sources[index]}`);
-        }
-      }
-      const countries = ["us", "uk"];
-      // collect from famelack
-      for (const country of countries) {
-        const famelack = await new FamelackCollecter(country).collect(ctx);
-        const streams = (famelack.streams ?? []).filter(
-          (a) => (a.streams?.length ?? 0) > 0,
-        );
-
-        logger.info(`Found ${streams.length} famelack streams to ingest`);
-        if (streams.length > 0) {
-          logger.info({ streams: streams.length }, "streams collected");
-          // for all matching upsert streams
-          for (const channel of allChannels) {
-            const channelStreams = (famelack.streams ?? []).filter((a) => {
-              if (a?.country && channel.country) {
-                if (a.country.toLowerCase() != channel.country.toLowerCase()) {
-                  return false;
-                }
-              }
-              return this.fuzzyMatch(a.name, channel.name);
-            });
-            const promises = [];
-            for (const stream of channelStreams) {
-              // pass
-              if (stream.streams.length > 0) {
-                promises.push(
-                  ...stream.streams.map((a) =>
-                    this.upsertRecord(ctx, {
-                      channelId: channel.id,
-                      name: channel.name,
-                      resolution: a.resoulution,
-                      url: a.url,
-                      youtubeId: a.youtubeId,
-                    }),
-                  ),
-                );
-              }
-            }
-            await Promise.all(promises);
-          }
         }
       }
       return {

@@ -410,5 +410,77 @@
         "sources": [
             "combined.m3u"
         ]
+    },
+    {
+        "baseUrl": "https://raw.githubusercontent.com/adamshl-oss/iptv-curated/refs/heads/main/",
+        "sources": [
+            "algerian-tv-july-2026-v2.m3u",
+            "algerian-tv-july-2026.m3u",
+            "bbc-arabic-resolver.m3u8",
+            "chaines-tv-candidate.m3u",
+            "chaines-tv.m3u",
+            "claude-france.m3u",
+            "claudette-algeria.m3u",
+            "claudette-france.m3u",
+            "claudette-us-news.m3u",
+            "claudette-usa.m3u",
+            "dz-ma-northafrica.m3u",
+            "europe-1-tv-resolver.m3u8",
+            "fr-cabletv.m3u",
+            "french-tv-july-2026-v2.m3u",
+            "french-tv-july-2026-v3.m3u",
+            "french-tv-july-2026-v4.m3u",
+            "french-tv-july-2026-v5.m3u",
+            "french-tv-july-2026-v6.m3u",
+            "french-tv-top20-july-2026.m3u",
+            "iptvx.m3u",
+            "lume-algeria-v2.m3u",
+            "lume-algeria-v3.m3u",
+            "lume-algeria-v4.m3u",
+            "lume-algeria-v5.m3u",
+            "lume-algeria.m3u",
+            "lume-chaines-tv-v2.m3u",
+            "lume-chaines-tv-v3.m3u",
+            "lume-chaines-tv-v4.m3u",
+            "lume-chaines-tv-v5.m3u",
+            "lume-chaines-tv.m3u",
+            "lume-diag-v3.m3u",
+            "lume-diag-v4.m3u",
+            "lume-diag-v5.m3u",
+            "lume-diag.m3u",
+            "lume-france-tf1-v3.m3u",
+            "lume-france-tf1.m3u",
+            "lume-france-v2.m3u",
+            "lume-france-v3.m3u",
+            "lume-france-v4.m3u",
+            "lume-france-v5.m3u",
+            "lume-france.m3u",
+            "lume-usa-v2.m3u",
+            "lume-usa-v3.m3u",
+            "lume-usa-v4.m3u",
+            "lume-usa-v5.m3u",
+            "lume-usa.m3u",
+            "us-youtubetv.m3u"
+        ]
+    },
+    {
+        "baseUrl": "https://raw.githubusercontent.com/digitaljoegeorge/master-iptv/refs/heads/main/",
+        "sources": [
+            "master.m3u"
+        ]
+    },
+    {
+        "baseUrl": "https://raw.githubusercontent.com/Garrietta/US-Cable-Live/refs/heads/main/",
+        "sources": [
+            "US-Cable-Live.m3u"
+        ]
+    },
+    {
+        "baseUrl": "https://raw.githubusercontent.com/iqbal8846/sports-iptv/refs/heads/main/output/",
+        "sources": [
+            "sports_all.m3u",
+            "football.m3u",
+            "cricket.m3u"
+        ]
     }
 ]
