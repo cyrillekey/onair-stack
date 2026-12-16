@@ -20,68 +20,20 @@ class EpgScheduler extends BaseCollector<Channel> {
       name: "Australia",
     },
     {
-      id: "unitedstates11.xml",
-      name: "United States of America",
-    },
-    {
-      id: "unitedstates10.xml",
-      name: "United States of America",
-    },
-    {
-      id: "unitedstates9.xml",
-      name: "United States of America",
-    },
-    {
-      id: "unitedstates8.xml",
-      name: "United States of America",
-    },
-    {
-      id: "unitedstates7.xml",
-      name: "United States of America",
-    },
-    {
-      id: "unitedstates6.xml",
-      name: "United States of America",
-    },
-    {
-      id: "unitedstates5.xml",
-      name: "United States of America",
-    },
-    {
-      id: "unitedstates4.xml",
-      name: "United States of America",
-    },
-    {
-      id: "unitedstates3.xml",
-      name: "United States of America",
-    },
-    {
-      id: "unitedstates2.xml",
-      name: "United States of America",
-    },
-    {
-      id: "unitedstates1.xml",
+      id: "unitedstates.xml",
       name: "United States of America",
     },
     {
       id: "newzealand.xml",
       name: "New Zealand",
     },
+    { id: "brazil.xml", name: "Brazil" },
     {
-      id: "sports5.xml",
-      name: "United Kingdom",
-    },
-    { id: "brazil1.xml", name: "Brazil" },
-    {
-      id: "portugal1.xml",
+      id: "portugal.xml",
       name: "Portugal",
     },
     {
-      id: "portugal2.xml",
-      name: "Portugal",
-    },
-    {
-      id: "spain1.xml",
+      id: "spain.xml",
       name: "Spain",
     },
     {
