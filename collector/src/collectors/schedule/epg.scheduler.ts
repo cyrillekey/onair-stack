@@ -81,44 +81,44 @@ class EpgScheduler extends BaseCollector<Channel> {
     },
     {
       baseUrl: "https://epgshare01.online/epgshare01/",
-      id: "US_SPORTS1",
+      id: "epg_ripper_US_SPORTS1",
       name: "United States of America",
     },
     {
       baseUrl: "https://epgshare01.online/epgshare01/",
-      id: "US_LOCALS1",
+      id: "epg_ripper_US_LOCALS1",
       name: "United States of America",
     },
     {
       baseUrl: "https://epgshare01.online/epgshare01/",
-      id: "US2",
+      id: "epg_ripper_US2",
       name: "United States of America",
     },
     {
       baseUrl: "https://epgshare01.online/epgshare01/",
-      id: "UK1",
+      id: "epg_ripper_UK1",
       name: "United Kingdom",
     },
     {
       baseUrl: "https://epgshare01.online/epgshare01/",
-      id: "CA2",
+      id: "epg_ripper_CA2",
       name: "Canada",
     },
     {
       baseUrl: "https://epgshare01.online/epgshare01/",
-      id: "DE1",
+      id: "epg_ripper_DE1",
       name: "Germany",
     },
     {
       baseUrl: "https://epgshare01.online/epgshare01/",
-      id: "FR1",
+      id: "epg_ripper_FR1",
       name: "France",
     },
   ];
   schedule = "30 01 * * *";
   name = "EPG Scheduler";
   private blockedTitles = ["no event today"];
-  private buildUrl(country: string,baseUrl: string) {
+  private buildUrl(country: string, baseUrl: string) {
     return `${baseUrl}${country}.xml.gz`;
   }
   private async fetchScheduleEpg(url: string): Promise<Channel[]> {
@@ -142,7 +142,7 @@ class EpgScheduler extends BaseCollector<Channel> {
       for (const country of this.countries) {
         ctx.log.info({ country: country.name }, "collect started");
         try {
-          const url = this.buildUrl(country.id,country.baseUrl);
+          const url = this.buildUrl(country.id, country.baseUrl);
           const schedules = await this.fetchScheduleEpg(url);
           await ctx.db.orm.public.Channel.createAndCount(
             schedules.map((a) => ({
