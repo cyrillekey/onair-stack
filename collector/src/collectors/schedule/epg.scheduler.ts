@@ -8,64 +8,118 @@ import adultChannels from "@/collectors/schedule/source/adult.channels.json" wit
 import { fetchEpg, type Channel } from "@/utils/eguide.parser.js";
 import { logger } from "@/utils/logger.js";
 class EpgScheduler extends BaseCollector<Channel> {
-  private epgUrl = "https://www.open-epg.com/files/";
-  private countries: { id: string; name: string }[] = [
-    { id: "unitedkingdom.xml", name: "United Kingdom" },
+  private countries: { id: string; name: string; baseUrl: string }[] = [
     {
-      id: "canada.xml",
+      id: "unitedkingdom",
+      name: "United Kingdom",
+      baseUrl: "https://www.open-epg.com/files/",
+    },
+    {
+      id: "canada",
       name: "Canada",
+      baseUrl: "https://www.open-epg.com/files/",
     },
     {
-      id: "australia.xml",
+      id: "australia",
       name: "Australia",
+      baseUrl: "https://www.open-epg.com/files/",
     },
     {
-      id: "unitedstates.xml",
+      id: "unitedstates",
       name: "United States of America",
+      baseUrl: "https://www.open-epg.com/files/",
     },
     {
-      id: "newzealand.xml",
+      id: "newzealand",
       name: "New Zealand",
+      baseUrl: "https://www.open-epg.com/files/",
     },
-    { id: "brazil.xml", name: "Brazil" },
     {
-      id: "portugal.xml",
+      id: "brazil",
+      name: "Brazil",
+      baseUrl: "https://www.open-epg.com/files/",
+    },
+    {
+      id: "portugal",
       name: "Portugal",
+      baseUrl: "https://www.open-epg.com/files/",
     },
     {
-      id: "spain.xml",
+      id: "spain",
       name: "Spain",
+      baseUrl: "https://www.open-epg.com/files/",
     },
     {
-      id: "germany.xml",
+      id: "germany",
       name: "Germany",
+      baseUrl: "https://www.open-epg.com/files/",
     },
     {
-      id: "france.xml",
+      id: "france",
       name: "France",
+      baseUrl: "https://www.open-epg.com/files/",
     },
     {
-      id: "italy.xml",
+      id: "italy",
       name: "Italy",
+      baseUrl: "https://www.open-epg.com/files/",
     },
     {
-      id: "qatar.xml",
+      id: "qatar",
       name: "Qatar",
+      baseUrl: "https://www.open-epg.com/files/",
     },
     {
       name: "Argentina",
-      id: "argentina.xml",
+      id: "argentina",
+      baseUrl: "https://www.open-epg.com/files/",
     },
     {
       name: "Mexico",
-      id: "mexico.xml",
+      id: "mexico",
+      baseUrl: "https://www.open-epg.com/files/",
+    },
+    {
+      baseUrl: "https://epgshare01.online/epgshare01/",
+      id: "epg_ripper_US_SPORTS1",
+      name: "United States of America",
+    },
+    {
+      baseUrl: "https://epgshare01.online/epgshare01/",
+      id: "epg_ripper_US_LOCALS1",
+      name: "United States of America",
+    },
+    {
+      baseUrl: "https://epgshare01.online/epgshare01/",
+      id: "epg_ripper_US2",
+      name: "United States of America",
+    },
+    {
+      baseUrl: "https://epgshare01.online/epgshare01/",
+      id: "epg_ripper_UK1",
+      name: "United Kingdom",
+    },
+    {
+      baseUrl: "https://epgshare01.online/epgshare01/",
+      id: "epg_ripper_CA2",
+      name: "Canada",
+    },
+    {
+      baseUrl: "https://epgshare01.online/epgshare01/",
+      id: "epg_ripper_DE1",
+      name: "Germany",
+    },
+    {
+      baseUrl: "https://epgshare01.online/epgshare01/",
+      id: "epg_ripper_FR1",
+      name: "France",
     },
   ];
   schedule = "30 01 * * *";
   name = "EPG Scheduler";
   private blockedTitles = ["no event today"];
-  private buildUrl(country: string) {
-    return `${this.epgUrl}${country}.gz`;
+  private buildUrl(country: string, baseUrl: string) {
+    return `${baseUrl}${country}.xml.gz`;
   }
   private async fetchScheduleEpg(url: string): Promise<Channel[]> {
     try {
@@ -88,7 +142,7 @@ class EpgScheduler extends BaseCollector<Channel> {
       for (const country of this.countries) {
         ctx.log.info({ country: country.name }, "collect started");
         try {
-          const url = this.buildUrl(country.id);
+          const url = this.buildUrl(country.id, country.baseUrl);
           const schedules = await this.fetchScheduleEpg(url);
           await ctx.db.orm.public.Channel.createAndCount(
             schedules.map((a) => ({

@@ -1,5 +1,4 @@
 import type { BaseCollector } from "@/collectors/base.collector.js";
-import BroadcastCollector from "@/collectors/stream/broadcast.collector.js";
 import StreamsCollector from "@/collectors/stream/index.js";
 
 import StreamHealthCollector from "@/collectors/cleaner/stream-health.collector.js";
@@ -14,7 +13,6 @@ export function buildRegistry(): BaseCollector[] {
   return [
     new StreamHealthCollector(),
     new StreamsCollector(),
-    new BroadcastCollector(),
     new EpgScheduler(),
     new ScheduleCleanupCollector(),
   ];
